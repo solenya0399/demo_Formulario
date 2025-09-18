@@ -200,26 +200,29 @@ export function AdminDashboard({ onBackToForm }: AdminDashboardProps) {
       {/* Header */}
       <header className="border-b bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Utensils className="h-6 w-6 text-primary" />
-              <div>
-                <h1 className="text-xl font-semibold">Panel de Control - Evaluación de Comedor</h1>
+              <Utensils className="h-6 w-6 text-primary flex-shrink-0" />
+              <div className="min-w-0">
+                <h1 className="text-lg sm:text-xl font-semibold truncate">Panel de Control - Evaluación de Comedor</h1>
                 <p className="text-sm text-muted-foreground">Bienvenido, {user?.name}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" onClick={exportToCSV} className="gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <Button variant="ghost" onClick={exportToCSV} className="gap-2 text-sm">
                 <Download className="h-4 w-4" />
-                Exportar CSV
+                <span className="hidden sm:inline">Exportar CSV</span>
+                <span className="sm:hidden">Exportar</span>
               </Button>
-              <Button variant="ghost" onClick={handleBackToForm} className="gap-2">
+              <Button variant="ghost" onClick={handleBackToForm} className="gap-2 text-sm">
                 <FileText className="h-4 w-4" />
-                Volver al Formulario
+                <span className="hidden sm:inline">Volver al Formulario</span>
+                <span className="sm:hidden">Formulario</span>
               </Button>
-              <Button variant="outline" onClick={logout} className="gap-2 bg-transparent">
+              <Button variant="outline" onClick={logout} className="gap-2 bg-transparent text-sm">
                 <LogOut className="h-4 w-4" />
-                Cerrar Sesión
+                <span className="hidden sm:inline">Cerrar Sesión</span>
+                <span className="sm:hidden">Salir</span>
               </Button>
             </div>
           </div>
@@ -290,12 +293,26 @@ export function AdminDashboard({ onBackToForm }: AdminDashboardProps) {
 
         {/* Main Content */}
         <Tabs defaultValue="resumen" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="resumen">Resumen</TabsTrigger>
-            <TabsTrigger value="instalaciones">Instalaciones</TabsTrigger>
-            <TabsTrigger value="servicio">Servicio</TabsTrigger>
-            <TabsTrigger value="datos">Datos Detallados</TabsTrigger>
-          </TabsList>
+          <div className="w-full overflow-x-auto">
+            <TabsList className="grid w-full grid-cols-4 min-w-[400px] sm:min-w-0">
+              <TabsTrigger value="resumen" className="text-xs sm:text-sm px-2 sm:px-4">
+                <span className="hidden sm:inline">Resumen</span>
+                <span className="sm:hidden">Inicio</span>
+              </TabsTrigger>
+              <TabsTrigger value="instalaciones" className="text-xs sm:text-sm px-2 sm:px-4">
+                <span className="hidden sm:inline">Instalaciones</span>
+                <span className="sm:hidden">Lugar</span>
+              </TabsTrigger>
+              <TabsTrigger value="servicio" className="text-xs sm:text-sm px-2 sm:px-4">
+                <span className="hidden sm:inline">Servicio</span>
+                <span className="sm:hidden">Servicio</span>
+              </TabsTrigger>
+              <TabsTrigger value="datos" className="text-xs sm:text-sm px-2 sm:px-4">
+                <span className="hidden sm:inline">Datos Detallados</span>
+                <span className="sm:hidden">Datos</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="resumen" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
