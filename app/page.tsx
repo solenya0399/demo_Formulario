@@ -26,7 +26,7 @@ export default function HomePage() {
     }
 
     // In real app, this would save to actual database
-    console.log("[v0] Saving submission to database:", submissionData)
+    console.log("Saving submission to database:", submissionData)
 
     setFormData(submissionData)
     setShowResults(true)
