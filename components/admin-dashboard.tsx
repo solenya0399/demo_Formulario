@@ -22,9 +22,21 @@ interface DashboardData {
   }>
 }
 
-export function AdminDashboard() {
+interface AdminDashboardProps {
+  onBackToForm?: () => void
+}
+
+export function AdminDashboard({ onBackToForm }: AdminDashboardProps) {
   const { user, logout } = useAuth()
   const [selectedPeriod, setSelectedPeriod] = useState("ultimo-mes")
+
+  const handleBackToForm = () => {
+    if (onBackToForm) {
+      onBackToForm()
+    } else {
+      window.location.reload()
+    }
+  }
 
   // Mock dashboard data - in real app this would come from API
   const dashboardData: DashboardData = {
@@ -98,10 +110,16 @@ export function AdminDashboard() {
                 <p className="text-sm text-muted-foreground">Bienvenido, {user?.name}</p>
               </div>
             </div>
-            <Button variant="outline" onClick={logout} className="gap-2 bg-transparent">
-              <LogOut className="h-4 w-4" />
-              Cerrar Sesión
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" onClick={handleBackToForm} className="gap-2">
+                <FileText className="h-4 w-4" />
+                Volver al Formulario
+              </Button>
+              <Button variant="outline" onClick={logout} className="gap-2 bg-transparent">
+                <LogOut className="h-4 w-4" />
+                Cerrar Sesión
+              </Button>
+            </div>
           </div>
         </div>
       </header>

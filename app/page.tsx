@@ -42,14 +42,24 @@ export default function HomePage() {
     setShowAdminPanel(true)
   }
 
+  const handleBackFromAdmin = () => {
+    setShowAdminPanel(false)
+    setShowResults(false)
+    setFormData(null)
+  }
+
+  const handleBackFromLogin = () => {
+    setShowAdminPanel(false)
+  }
+
   // Show admin dashboard if authenticated and admin panel is requested
   if (isAuthenticated && showAdminPanel) {
-    return <AdminDashboard />
+    return <AdminDashboard onBackToForm={handleBackFromAdmin} />
   }
 
   // Show login form if trying to access admin but not authenticated
   if (!isAuthenticated && showAdminPanel) {
-    return <LoginForm onLogin={handleLogin} />
+    return <LoginForm onLogin={handleLogin} onBack={handleBackFromLogin} />
   }
 
   return (

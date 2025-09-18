@@ -8,13 +8,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
-import { Lock, User, Eye, EyeOff } from "lucide-react"
+import { Lock, User, Eye, EyeOff, ArrowLeft } from "lucide-react"
 
 interface LoginFormProps {
   onLogin: (credentials: { email: string; password: string }) => void
+  onBack?: () => void
 }
 
-export function LoginForm({ onLogin }: LoginFormProps) {
+export function LoginForm({ onLogin, onBack }: LoginFormProps) {
   const [credentials, setCredentials] = useState({
     email: "",
     password: "",
@@ -50,6 +51,18 @@ export function LoginForm({ onLogin }: LoginFormProps) {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted/20 p-4">
+      {onBack && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onBack}
+          className="absolute top-4 left-4 gap-2 text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Volver al Formulario
+        </Button>
+      )}
+
       <Card className="w-full max-w-md shadow-xl border-0 bg-card/80 backdrop-blur-sm">
         <CardHeader className="text-center pb-6">
           <div className="flex items-center justify-center gap-2 mb-2">
